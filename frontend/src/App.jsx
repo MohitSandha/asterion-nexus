@@ -8,7 +8,7 @@ function App() {
     const [connected, setConnected] = useState(false);
 
     useEffect(() => {
-        axios.get("http://localhost:5000/api/health")
+        axios.get("http://localhost:5001/api/health")
             .then(response => {
                 setStatus(response.data.message);
                 setConnected(true);
