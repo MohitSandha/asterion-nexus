@@ -2,7 +2,8 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-
+import { initialiseDatabase } from "./database/initialise.js";
+import db from "./database/connection.js";
 dotenv.config();
 
 const app = express();
@@ -13,7 +14,7 @@ app.use(cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173"
 }));
 app.use(express.json());
-
+initialiseDatabase();
 // Health check endpoint
 app.get("/api/health", (req, res) => {
     res.status(200).json({
@@ -22,6 +23,7 @@ app.get("/api/health", (req, res) => {
         message: "Backend is running"
     });
 });
+
 
 // Start server
 app.listen(PORT, () => {

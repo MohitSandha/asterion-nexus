@@ -7,6 +7,9 @@ function App() {
     const [status, setStatus] = useState("Connecting...");
     const [connected, setConnected] = useState(false);
 
+    const[dbstatus, setStatusdb] = useState("Connecting...")
+    const [dbconnected, setConnecteddb] = useState(false);
+
     useEffect(() => {
         axios.get("http://localhost:5001/api/health")
             .then(response => {
@@ -16,6 +19,18 @@ function App() {
             .catch(() => {
                 setStatus("Unable to connect to backend");
                 setConnected(false);
+            });
+    }, []);
+
+    useEffect(() => {
+        axios.get("http://localhost:5001/api/health/database")
+            .then(response => {
+                setStatusdb(response.data.message);
+                setConnecteddb(true);
+            })
+            .catch(() => {
+                setStatusdb("Unable to connect to database");
+                setConnecteddb(false);
             });
     }, []);
 
@@ -32,7 +47,15 @@ function App() {
             }`}>
                 {status}
             </div>
+            <p>----------------------------</p>
+            <div className={`alert ${
+                dbconnected ? "alert-success" : "alert-warning"
+            }`}>
+                {dbstatus}
+            </div>
         </div>
+
+        
     );
 }
 
