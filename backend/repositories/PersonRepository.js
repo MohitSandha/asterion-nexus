@@ -94,6 +94,10 @@ findAccountModelByEmail(email) {
         [email]
     );
 
+    if (!row) {
+        return null;
+    }
+
     return IdentityMapper.toUserAccount(row);
 }
 
@@ -108,6 +112,26 @@ createAccountModel(account) {
         ...account.toJSON(),
         passwordHash: account.passwordHash
     });
+}
+findActiveUser(personId, accountId) {
+
+    return this.findOne(`
+        SELECT
+            p.person_id AS personId,
+            p.name,
+            p.role
+
+        FROM persons p
+
+        JOIN user_accounts ua
+            ON ua.person_id = p.person_id
+
+        WHERE p.person_id = ?
+            AND ua.account_id = ?
+            AND ua.is_active = 1
+
+    `, [personId, accountId]);
+
 }
 
 }

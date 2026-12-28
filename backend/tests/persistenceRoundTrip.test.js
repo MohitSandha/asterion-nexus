@@ -160,7 +160,7 @@ const cases = [
         row: {
             restriction_id: randomUUID(),
             resource_id: resourceId,
-            restriction_type: "confidentiality",
+            restriction_type: "confidential",
             reason: "Restricted engineering information",
             imposed_by: personId,
             is_active: 1,

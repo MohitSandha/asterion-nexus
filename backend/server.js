@@ -4,9 +4,20 @@ import cors from "cors";
 import dotenv from "dotenv";
 import { initialiseDatabase } from "./database/initialise.js";
 import db from "./database/connection.js";
+import helmet from 'helmet';
+import { loginLimiter } from './config/security.js';
+import authRoutes from "./routes/authRoutes.js";
+
+import PersonRepository
+    from "./repositories/PersonRepository.js";
+
+
+const personRepository = new PersonRepository(db);
 dotenv.config();
 
 const app = express();
+// HTTP security headers
+app.use(helmet());
 const PORT = process.env.PORT || 5000;
 
 // Middleware
@@ -14,6 +25,11 @@ app.use(cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173"
 }));
 app.use(express.json());
+// Limit login requests
+app.use('/api/auth/login', loginLimiter);
+app.use("/api/auth", authRoutes(personRepository));
+
+
 initialiseDatabase();
 // Health check endpoint
 app.get("/api/health", (req, res) => {
@@ -23,7 +39,8 @@ app.get("/api/health", (req, res) => {
         message: "Backend is running"
     });
 });
-
+// Limit login requests
+app.use('/api/auth/login', loginLimiter);
 
 // Start server
 app.listen(PORT, () => {
