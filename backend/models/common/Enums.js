@@ -100,3 +100,41 @@ export const DisclosureStatus = Object.freeze({
     RESTRICTED: "restricted",
     AUTHORISED: "authorised"
 });
+
+export const Permission = Object.freeze({
+    VIEW_PROJECT: "view_project",
+    VIEW_RESOURCE: "view_resource",
+    EDIT_RESOURCE: "edit_resource",
+    REVIEW_RESOURCE: "review_resource",
+    PUBLISH_RESOURCE: "publish_resource",
+    MANAGE_MEMBERS: "manage_members",
+    RECORD_DECISION: "record_decision",
+    APPROVE_DECISION: "approve_decision",
+    RESERVE_SPECIALIST: "reserve_specialist",
+    ACCEPT_RESERVATION: "accept_reservation",
+    VIEW_INSPECTION: "view_inspection",
+    EDIT_INSPECTION: "edit_inspection",
+    SIGN_INSPECTION: "sign_inspection",
+    VIEW_REPORT: "view_report",
+    GENERATE_REPORT: "generate_report",
+    MANAGE_ACCESS: "manage_access"
+});
+
+export const AuthoritySource = Object.freeze({
+    HR: "hr",
+    PROJECT_SYSTEM: "project_system",
+    CLIENT_SYSTEM: "client_system"
+});
+
+export const AuthorityType = Object.freeze({
+    EMPLOYMENT_STATUS: "employment_status",
+    PROJECT_ROLE: "project_role",
+    CLIENT_AUTHORISATION: "client_authorisation"
+});
+
+export const RestrictionType = Object.freeze({
+    CONFIDENTIAL: "confidential",
+    CLIENT_RESTRICTED: "client_restricted",
+    WITHDRAWN: "withdrawn",
+    LEGAL_HOLD: "legal_hold"
+});
