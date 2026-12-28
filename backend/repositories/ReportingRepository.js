@@ -130,7 +130,45 @@ saveMetricDisclosure(metric) {
         ]
     );
 }
+    collectProjectMetrics(projectId, periodStart, periodEnd) {
 
+    const tables = [
+        ["specialist_reservations", "reservations", null],
+        ["specialist_reservations", "confirmed_reservations", "confirmed"],
+        ["inspection_records", "inspections", null],
+        ["inspection_records", "signed_inspections", "signed"],
+        ["project_decisions", "decisions", null],
+        ["project_decisions", "approved_decisions", "approved"]
+    ];
+
+    return tables.map(([table, metricName, status]) => {
+
+        const sql = `
+            SELECT COUNT(*) AS total
+            FROM ${table}
+            WHERE project_id = ?
+            AND DATE(created_at) BETWEEN ? AND ?
+            ${status ? "AND status = ?" : ""}
+        `;
+
+        const params = [
+            projectId,
+            periodStart,
+            periodEnd
+        ];
+
+        if (status) {
+            params.push(status);
+        }
+
+        const result = this.findOne(sql, params);
+
+        return {
+            metricName,
+            metricValue: result.total
+        };
+    });
+}
 }
 
 export default ReportingRepository;

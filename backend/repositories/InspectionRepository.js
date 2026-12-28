@@ -270,6 +270,15 @@ createSubmissionModel(submission) {
         submission.toJSON()
     );
 }
+updateInspectionStatus(inspectionId, status) {
+
+    return this.execute(`
+        UPDATE inspection_records
+        SET status = ?
+        WHERE inspection_id = ?
+    `, [status, inspectionId]);
+
+}
 
 }
 
