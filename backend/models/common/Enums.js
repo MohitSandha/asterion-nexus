@@ -138,3 +138,31 @@ export const RestrictionType = Object.freeze({
     WITHDRAWN: "withdrawn",
     LEGAL_HOLD: "legal_hold"
 });
+
+export const ReportType = Object.freeze({
+    PROJECT_SUMMARY: "project_summary",
+    SPECIALIST_UTILISATION: "specialist_utilisation",
+    INSPECTION_SUMMARY: "inspection_summary",
+    KNOWLEDGE_ACTIVITY: "knowledge_activity",
+    ORGANISATIONAL_OVERVIEW: "organisational_overview"
+});
+
+export const AuditAction = Object.freeze({
+    CREATE: "create",
+    UPDATE: "update",
+    DELETE: "delete",
+    LOGIN: "login",
+    LOGIN_FAILED: "login_failed",
+    ACCESS_GRANTED: "access_granted",
+    ACCESS_DENIED: "access_denied",
+    APPROVE: "approve",
+    REJECT: "reject",
+    PUBLISH: "publish",
+    RESERVE: "reserve",
+    CONFIRM: "confirm",
+    CANCEL: "cancel",
+    SIGN: "sign",
+    SYNC: "sync",
+    CONFLICT: "conflict",
+    GENERATE_REPORT: "generate_report"
+});
