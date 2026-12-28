@@ -1,5 +1,8 @@
 
 import BaseRepository from "./BaseRepository.js";
+import GovernanceMapper from "../mappers/GovernanceMapper.js";
+import ProjectMapper from "../mappers/ProjectMapper.js";
+
 
 class GovernanceRepository extends BaseRepository {
 
@@ -83,6 +86,72 @@ class GovernanceRepository extends BaseRepository {
             authority.validUntil ?? null
         ]);
     }
+
+findMembershipModel(personId, projectId) {
+
+    return ProjectMapper.toMembership(
+        this.findMembership(personId, projectId)
+    );
+}
+
+findPolicyModels(personId) {
+
+    return this.findPolicies(personId)
+        .map(GovernanceMapper.toPolicy);
+}
+
+findAuthorityModels(personId) {
+
+    return this.findAuthorityStatements(personId)
+        .map(GovernanceMapper.toAuthority);
+}
+
+createPolicyModel(policy) {
+
+    return this.execute(
+        `INSERT INTO access_policies (
+            policy_id,
+            person_id,
+            project_id,
+            resource_id,
+            permission,
+            effect,
+            is_active,
+            created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+            policy.policyId,
+            policy.personId,
+            policy.projectId,
+            policy.resourceId,
+            policy.permission,
+            policy.effect,
+            policy.isActive ? 1 : 0,
+            policy.createdAt
+        ]
+    );
+}
+
+createAuthorityModel(authority) {
+
+    return this.createAuthorityStatement(
+        authority.toJSON()
+    );
+}
+
+savePolicyStatus(policy) {
+
+    return this.execute(
+        `UPDATE access_policies
+         SET is_active = ?
+         WHERE policy_id = ?`,
+        [
+            policy.isActive ? 1 : 0,
+            policy.policyId
+        ]
+    );
+}
+
 }
 
 export default GovernanceRepository;

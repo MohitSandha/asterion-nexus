@@ -1,5 +1,7 @@
 
 import BaseRepository from "./BaseRepository.js";
+import ReportingMapper from "../mappers/ReportingMapper.js";
+
 
 class ReportingRepository extends BaseRepository {
 
@@ -80,6 +82,55 @@ class ReportingRepository extends BaseRepository {
             GROUP BY status
         `);
     }
+
+
+findReportModel(reportId) {
+
+    return ReportingMapper.toReport(
+        this.findReport(reportId)
+    );
+}
+
+findMetricModels(reportId) {
+
+    return this.findMany(
+        `SELECT * FROM report_metrics
+         WHERE report_id = ?`,
+        [reportId]
+    ).map(ReportingMapper.toMetric);
+}
+
+findAuthorisedMetricModels(reportId) {
+
+    return this.findAuthorisedMetrics(reportId)
+        .map(ReportingMapper.toMetric);
+}
+
+createReportModel(report) {
+
+    return this.createReport(report.toJSON());
+}
+
+addMetricModel(metric) {
+
+    return this.addMetric(metric.toJSON());
+}
+
+saveMetricDisclosure(metric) {
+
+    return this.execute(
+        `UPDATE report_metrics
+         SET disclosure_status = ?
+         WHERE metric_id = ?
+         AND report_id = ?`,
+        [
+            metric.disclosureStatus,
+            metric.metricId,
+            metric.reportId
+        ]
+    );
+}
+
 }
 
 export default ReportingRepository;

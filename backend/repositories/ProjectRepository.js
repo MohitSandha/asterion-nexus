@@ -1,6 +1,6 @@
 
 import BaseRepository from "./BaseRepository.js";
-
+import ProjectMapper from "../mappers/ProjectMapper.js";
 class ProjectRepository extends BaseRepository {
 
     findAll() {
@@ -75,6 +75,41 @@ class ProjectRepository extends BaseRepository {
             membership.role
         ]);
     }
+
+findProjectModel(projectId) {
+
+    return ProjectMapper.toProject(
+        this.findById(projectId)
+    );
+}
+
+findAllProjectModels() {
+
+    return this.findAll()
+        .map(ProjectMapper.toProject);
+}
+
+findMembershipModels(personId) {
+
+    const rows = this.findMany(
+        `SELECT * FROM project_memberships
+         WHERE person_id = ?`,
+        [personId]
+    );
+
+    return rows.map(ProjectMapper.toMembership);
+}
+
+createProjectModel(project) {
+
+    return this.create(project.toJSON());
+}
+
+addMembershipModel(membership) {
+
+    return this.addMember(membership.toJSON());
+}
+
 }
 
 export default ProjectRepository;

@@ -1,5 +1,7 @@
 
 import BaseRepository from "./BaseRepository.js";
+import CollaborationMapper from "../mappers/CollaborationMapper.js";
+
 
 class CollaborationRepository extends BaseRepository {
 
@@ -48,6 +50,48 @@ class CollaborationRepository extends BaseRepository {
             WHERE decision_id = ?
         `, [status, decisionId]);
     }
+
+findDecisionModel(decisionId) {
+
+    return CollaborationMapper.toDecision(
+        this.findDecisionById(decisionId)
+    );
+}
+
+findDecisionModels(projectId) {
+
+    return this.findDecisions(projectId)
+        .map(CollaborationMapper.toDecision);
+}
+
+createDecisionModel(decision) {
+
+    if (decision.status !== "pending") {
+        throw new Error(
+            "New decisions must be pending"
+        );
+    }
+
+    return this.createDecision(decision.toJSON());
+}
+
+saveDecisionModel(decision) {
+
+    const result = this.execute(
+        `UPDATE project_decisions
+         SET description = ?, status = ?
+         WHERE decision_id = ?
+         AND status = 'pending'`,
+        [
+            decision.description,
+            decision.status,
+            decision.decisionId
+        ]
+    );
+
+    return result.changes === 1;
+}
+
 }
 
 export default CollaborationRepository;

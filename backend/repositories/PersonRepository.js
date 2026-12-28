@@ -1,6 +1,6 @@
 
 import BaseRepository from "./BaseRepository.js";
-
+import IdentityMapper from "../mappers/IdentityMapper.js";
 class PersonRepository extends BaseRepository {
 
     findAll() {
@@ -65,6 +65,51 @@ class PersonRepository extends BaseRepository {
             account.passwordHash
         ]);
     }
+
+findPersonModel(personId) {
+
+    const row = this.findOne(
+        `SELECT * FROM persons
+         WHERE person_id = ?`,
+        [personId]
+    );
+
+    return IdentityMapper.toPerson(row);
+}
+
+findAllPersonModels() {
+
+    const rows = this.findMany(
+        "SELECT * FROM persons ORDER BY name"
+    );
+
+    return rows.map(IdentityMapper.toPerson);
+}
+
+findAccountModelByEmail(email) {
+
+    const row = this.findOne(
+        `SELECT * FROM user_accounts
+         WHERE email = ?`,
+        [email]
+    );
+
+    return IdentityMapper.toUserAccount(row);
+}
+
+createPersonModel(person) {
+
+    return this.create(person.toJSON());
+}
+
+createAccountModel(account) {
+
+    return this.createAccount({
+        ...account.toJSON(),
+        passwordHash: account.passwordHash
+    });
+}
+
 }
 
 export default PersonRepository;

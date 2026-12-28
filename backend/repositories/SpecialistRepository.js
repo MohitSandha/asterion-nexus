@@ -1,5 +1,7 @@
 
 import BaseRepository from "./BaseRepository.js";
+import SpecialistMapper from "../mappers/SpecialistMapper.js";
+
 
 class SpecialistRepository extends BaseRepository {
 
@@ -201,6 +203,74 @@ class SpecialistRepository extends BaseRepository {
               AND status IN ('pending', 'confirmed')
         `, [reservationId]);
     }
+
+findProfileModel(specialistId) {
+
+    return SpecialistMapper.toProfile(
+        this.findById(specialistId)
+    );
+}
+
+findProfileModels() {
+
+    return this.findAll()
+        .map(SpecialistMapper.toProfile);
+}
+
+findCertificationModels(specialistId) {
+
+    return this.findCertifications(specialistId)
+        .map(SpecialistMapper.toCertification);
+}
+
+findReservationModel(reservationId) {
+
+    return SpecialistMapper.toReservation(
+        this.findReservationById(reservationId)
+    );
+}
+
+findReservationModels(specialistId) {
+
+    return this.findReservations(specialistId)
+        .map(SpecialistMapper.toReservation);
+}
+
+findProjectReservationModels(projectId) {
+
+    return this.findProjectReservations(projectId)
+        .map(SpecialistMapper.toReservation);
+}
+
+findAcceptanceModels(reservationId) {
+
+    return this.findAcceptances(reservationId)
+        .map(SpecialistMapper.toAcceptance);
+}
+
+createReservationModel(reservation) {
+
+    if (
+        reservation.status !== "pending" ||
+        reservation.revisionNumber !== 1
+    ) {
+        throw new Error(
+            "New reservations must be pending at revision 1"
+        );
+    }
+
+    return this.createReservation(
+        reservation.toJSON()
+    );
+}
+
+addAcceptanceModel(acceptance) {
+
+    return this.addAcceptance(
+        acceptance.toJSON()
+    );
+}
+
 }
 
 export default SpecialistRepository;

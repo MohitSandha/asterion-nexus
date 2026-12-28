@@ -1,5 +1,7 @@
 
 import BaseRepository from "./BaseRepository.js";
+import InspectionMapper from "../mappers/InspectionMapper.js";
+
 
 class InspectionRepository extends BaseRepository {
 
@@ -182,6 +184,93 @@ class InspectionRepository extends BaseRepository {
             submissionId
         ]);
     }
+
+
+findInspectionModel(inspectionId) {
+
+    return InspectionMapper.toInspection(
+        this.findById(inspectionId)
+    );
+}
+
+findInspectionModels(projectId) {
+
+    return this.findByProject(projectId)
+        .map(InspectionMapper.toInspection);
+}
+
+findRevisionModels(inspectionId) {
+
+    return this.findRevisions(inspectionId)
+        .map(InspectionMapper.toRevision);
+}
+
+findLatestRevisionModel(inspectionId) {
+
+    return InspectionMapper.toRevision(
+        this.findLatestRevision(inspectionId)
+    );
+}
+
+findSignatureModel(revisionId) {
+
+    return InspectionMapper.toSignature(
+        this.findSignature(revisionId)
+    );
+}
+
+findSubmissionModel(personId, idempotencyKey) {
+
+    return InspectionMapper.toSubmission(
+        this.findSyncSubmission(
+            personId,
+            idempotencyKey
+        )
+    );
+}
+
+createInspectionModel(inspection) {
+
+    if (inspection.status !== "draft") {
+        throw new Error(
+            "New inspections must be drafts"
+        );
+    }
+
+    return this.createInspection(
+        inspection.toJSON()
+    );
+}
+
+createRevisionModel(revision) {
+
+    if (revision.isSigned) {
+        throw new Error(
+            "New revisions cannot be pre-signed"
+        );
+    }
+
+    return this.createRevision(revision.toJSON());
+}
+
+saveSignatureModel(signature) {
+
+    return this.saveSignature(signature.toJSON());
+}
+
+createSubmissionModel(submission) {
+
+    if (submission.syncStatus !== "pending") {
+        throw new Error(
+            "New submissions must be pending"
+        );
+    }
+
+    return this.createSyncSubmission(
+        submission.toJSON()
+    );
+}
+
 }
 
 export default InspectionRepository;

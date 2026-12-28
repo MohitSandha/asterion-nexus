@@ -1,5 +1,6 @@
 
 import BaseRepository from "./BaseRepository.js";
+import KnowledgeMapper from "../mappers/KnowledgeMapper.js";
 
 class KnowledgeRepository extends BaseRepository {
 
@@ -141,6 +142,81 @@ class KnowledgeRepository extends BaseRepository {
               AND is_active = 1
         `, [resourceId]);
     }
+
+findResourceModel(resourceId) {
+
+    return KnowledgeMapper.toResource(
+        this.findById(resourceId)
+    );
+}
+
+findResourceModels() {
+
+    return this.findAll()
+        .map(KnowledgeMapper.toResource);
+}
+
+searchResourceModels(keyword) {
+
+    return this.search(keyword)
+        .map(KnowledgeMapper.toResource);
+}
+
+findVersionModel(versionId) {
+
+    return KnowledgeMapper.toVersion(
+        this.findVersion(versionId)
+    );
+}
+
+findVersionModels(resourceId) {
+
+    return this.findVersions(resourceId)
+        .map(KnowledgeMapper.toVersion);
+}
+
+findReviewModels(versionId) {
+
+    return this.findReviews(versionId)
+        .map(KnowledgeMapper.toReview);
+}
+
+findRestrictionModels(resourceId) {
+
+    return this.findRestrictions(resourceId)
+        .map(KnowledgeMapper.toRestriction);
+}
+
+findProjectResourceModels(projectId) {
+
+    return this.findMany(
+        `SELECT * FROM project_resources
+         WHERE project_id = ?`,
+        [projectId]
+    ).map(KnowledgeMapper.toProjectResource);
+}
+
+createResourceModel(resource) {
+
+    return this.createResource(resource.toJSON());
+}
+
+createVersionModel(version) {
+
+    if (version.status !== "draft") {
+        throw new Error(
+            "New document versions must be drafts"
+        );
+    }
+
+    return this.createVersion(version.toJSON());
+}
+
+addReviewModel(review) {
+
+    return this.addReview(review.toJSON());
+}
+
 }
 
 export default KnowledgeRepository;
