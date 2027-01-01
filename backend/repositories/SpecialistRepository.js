@@ -270,6 +270,21 @@ addAcceptanceModel(acceptance) {
         acceptance.toJSON()
     );
 }
+findReservationsByProject(projectId) {
+
+    return this.findMany(`
+        SELECT
+            sr.*,
+            p.name AS specialist_name
+        FROM specialist_reservations sr
+        JOIN specialist_profiles sp
+            ON sp.specialist_id = sr.specialist_id
+        JOIN persons p
+            ON p.person_id = sp.person_id
+        WHERE sr.project_id = ?
+        ORDER BY sr.start_time DESC
+    `, [projectId]);
+}
 
 }
 

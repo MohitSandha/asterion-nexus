@@ -68,7 +68,25 @@ router.post(
         }
     }
 );
+// Retrieve project reservations
+router.get(
+    "/projects/:projectId/reservations",
+    async (req, res, next) => {
 
+        try {
+
+            const reservations =
+                await specialistAllocation.getReservations(
+                    requestContext(req)
+                );
+
+            res.json(reservations);
+
+        } catch (error) {
+            next(error);
+        }
+    }
+);
 
 // Create specialist reservation
 router.post(

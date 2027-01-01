@@ -150,6 +150,59 @@ class SpecialistAllocation extends ISpecialistAllocation {
         expertise: row.expertise
     }));
 }
+async getReservations(context) {
+
+    const { user, projectId } = context;
+
+    // Only project managers and client representatives
+    // can retrieve project reservations.
+    if (
+        user.role !== "project_manager" &&
+        user.role !== "client_representative"
+    ) {
+        throw new DomainError(
+            "Access denied",
+            "ACCESS_DENIED"
+        );
+    }
+
+    const permission =
+        user.role === "project_manager"
+            ? Permission.RESERVE_SPECIALIST
+            : Permission.ACCEPT_RESERVATION;
+
+    // Verify project access.
+    if (
+        this.governance.evaluateAccess(
+            user,
+            projectId,
+            Permission.VIEW_PROJECT
+        ) !== "granted"
+    ) {
+        throw new DomainError(
+            "Project access denied",
+            "ACCESS_DENIED"
+        );
+    }
+
+    // Verify reservation permissions.
+    if (
+        this.governance.evaluateAccess(
+            user,
+            projectId,
+            permission
+        ) !== "granted"
+    ) {
+        throw new DomainError(
+            "Reservation access denied",
+            "ACCESS_DENIED"
+        );
+    }
+
+    return this.repository.findReservationsByProject(
+        projectId
+    );
+}
 async createReservation(data, context) {
 
     return this.repository.transaction(() => {
@@ -194,6 +247,7 @@ async createReservation(data, context) {
         return reservation.toJSON();
     });
 }
+
 getReservation(reservationId) {
 
     const row = this.repository
@@ -219,6 +273,7 @@ getReservation(reservationId) {
         createdAt: row.created_at
     });
 }
+
 async recordAcceptance(reservationId, data, context) {
 
     return this.repository.transaction(() => {
@@ -272,6 +327,7 @@ async recordAcceptance(reservationId, data, context) {
         return acceptance.toJSON();
     });
 }
+
 async confirmReservation(reservationId, context) {
 
     return this.repository.transaction(() => {
