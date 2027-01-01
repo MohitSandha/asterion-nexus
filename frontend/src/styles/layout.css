@@ -126,3 +126,80 @@
         width: 100%;
     }
 }
+
+/* Stage 7.9: keep dynamic text, controls and wide data inside their containers. */
+.nexus-header-group,
+.nexus-account,
+.nexus-content .card,
+.nexus-content .table-responsive,
+.nexus-content .row > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.nexus-brand,
+.nexus-account,
+.nexus-content h1,
+.nexus-content h2,
+.nexus-content h3,
+.nexus-content p,
+.nexus-content td,
+.nexus-content th,
+.nexus-content .alert {
+    overflow-wrap: anywhere;
+}
+
+.nexus-content .form-control,
+.nexus-content .form-select {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.nexus-content .table-responsive {
+    overflow-x: auto;
+}
+
+.nexus-content .btn {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.nexus-nav-link:focus-visible,
+.nexus-shell .btn:focus-visible {
+    outline: 3px solid #2867a8;
+    outline-offset: 2px;
+}
+
+.nexus-header .btn:focus-visible {
+    outline-color: #fff;
+}
+
+@media (max-width: 575.98px) {
+    .nexus-header-group {
+        flex-wrap: wrap;
+    }
+
+    .nexus-header .nexus-account {
+        flex: 1 1 120px;
+    }
+
+    .nexus-content {
+        padding: 12px;
+    }
+
+    /* Larger targets for field users operating a touch screen. */
+    .nexus-header .btn,
+    .nexus-content .btn,
+    .nexus-content .form-control,
+    .nexus-content .form-select,
+    .nexus-nav-link {
+        min-height: 44px;
+    }
+
+    .nexus-content input,
+    .nexus-content select,
+    .nexus-content textarea {
+        font-size: 1rem;
+    }
+}

@@ -18,7 +18,7 @@ function errorMessage(error) {
         ? error.response.data.error : "Unable to complete the request. Please try again.";
 }
 
-function InspectionDetail({ inspection, projectId, user, refreshInspections }) {
+function InspectionDetail({ inspection, projectId, user, refreshInspections, isOnline }) {
     const id = inspectionIdOf(inspection);
     const path = "/inspections/" + encodeURIComponent(id);
     const engineer = user?.role === "field_engineer";
@@ -88,7 +88,7 @@ function InspectionDetail({ inspection, projectId, user, refreshInspections }) {
     const hash = latest?.content_hash ?? latest?.contentHash;
     const disabled = busy || loading || Boolean(loadError);
     const hasKnownDraftState = !draftLoading && !storageError;
-    const canWriteOnline = !draftLoading && !draft;
+    const canWriteOnline = isOnline && !draftLoading && !draft;
     const canSaveOffline = hasKnownDraftState && !draft && Boolean(user?.personId);
 
     function reload() {
@@ -129,7 +129,7 @@ function InspectionDetail({ inspection, projectId, user, refreshInspections }) {
 
     function signInspection(event) {
         event.preventDefault();
-        if (disabled || !signature.trim() || inspection.status !== "submitted" ||
+        if (!isOnline || disabled || !signature.trim() || inspection.status !== "submitted" ||
             !latest || signed(latest) || !hash || selectedRevision !== revisionIdOf(latest)) return;
 
         return performAction(async () => {
@@ -168,7 +168,7 @@ function InspectionDetail({ inspection, projectId, user, refreshInspections }) {
     }
 
     async function syncDraft() {
-        if (!draft || draft.status !== "pending" || busy) return;
+        if (!isOnline || !draft || draft.status !== "pending" || busy) return;
         const queued = draft;
         setBusy(true);
         setError("");
@@ -236,7 +236,7 @@ function InspectionDetail({ inspection, projectId, user, refreshInspections }) {
         <section className="card p-3 p-md-4 mt-3">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                 <h2 className="h5 mb-0">{inspection.title}</h2>
-                <button type="button" className="btn btn-sm btn-outline-secondary" disabled={busy || loading} onClick={reload}>
+                <button type="button" className="btn btn-sm btn-outline-secondary" disabled={!isOnline || busy || loading} onClick={reload}>
                     Refresh revisions
                 </button>
             </div>
@@ -253,7 +253,7 @@ function InspectionDetail({ inspection, projectId, user, refreshInspections }) {
                     <p className="text-muted small">Status: {draft.status}</p>
                     <pre className="bg-light rounded p-3" style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{draft.content}</pre>
                     <div className="d-flex flex-wrap gap-2">
-                        <button type="button" className="btn btn-primary" disabled={busy || draft.status !== "pending"} onClick={syncDraft}>Synchronise draft</button>
+                        <button type="button" className="btn btn-primary" disabled={!isOnline || busy || draft.status !== "pending"} onClick={syncDraft}>Synchronise draft</button>
                         <button type="button" className="btn btn-outline-danger" disabled={busy} onClick={discardDraft}>Discard local draft</button>
                     </div>
                     {draft.status === "conflict" && <p className="small mt-2 mb-0">Copy any content you wish to preserve, discard the conflicted local draft and compare it with the current revision before saving a new draft.</p>}
@@ -317,7 +317,7 @@ function InspectionDetail({ inspection, projectId, user, refreshInspections }) {
                                 <label className="form-label" htmlFor="inspection-signature">Signature / acknowledgement text</label>
                                 <input className="form-control mb-3" id="inspection-signature" required
                                     value={signature} onChange={event => setSignature(event.target.value)} disabled={busy} />
-                                <button type="submit" className="btn btn-success" disabled={disabled || !signature.trim()}>Sign revision</button>
+                                <button type="submit" className="btn btn-success" disabled={!isOnline || disabled || !signature.trim()}>Sign revision</button>
                             </form>
                         ) : <p className="text-muted">Open the latest unsigned revision before signing. A content hash is required.</p>
                     )}
@@ -327,7 +327,7 @@ function InspectionDetail({ inspection, projectId, user, refreshInspections }) {
     );
 }
 
-function InspectionProject({ projectId, user }) {
+function InspectionProject({ projectId, user, isOnline }) {
     const [inspections, setInspections] = useState([]);
     const [selectedId, setSelectedId] = useState("");
     const [title, setTitle] = useState("");
@@ -366,7 +366,7 @@ function InspectionProject({ projectId, user }) {
 
     async function createInspection(event) {
         event.preventDefault();
-        if (busy || loading || !title.trim()) return;
+        if (!isOnline || busy || loading || !title.trim()) return;
         setBusy(true);
         setError("");
         setMessage("");
@@ -396,7 +396,7 @@ function InspectionProject({ projectId, user }) {
                         <label className="form-label" htmlFor="inspection-title">Inspection title</label>
                         <input id="inspection-title" className="form-control mb-3" required disabled={busy}
                             value={title} onChange={event => setTitle(event.target.value)} />
-                        <button type="submit" className="btn btn-primary" disabled={busy || loading || !title.trim()}>Create inspection</button>
+                        <button type="submit" className="btn btn-primary" disabled={!isOnline || busy || loading || !title.trim()}>Create inspection</button>
                     </form>
                 </section>
             )}
@@ -404,7 +404,7 @@ function InspectionProject({ projectId, user }) {
             <section className="card p-3 p-md-4">
                 <div className="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
                     <h2 className="h5 mb-0">Project inspections</h2>
-                    <button type="button" className="btn btn-sm btn-outline-secondary" disabled={busy || loading} onClick={reload}>Refresh</button>
+                    <button type="button" className="btn btn-sm btn-outline-secondary" disabled={!isOnline || busy || loading} onClick={reload}>Refresh</button>
                 </div>
                 {loadError && <div className="alert alert-danger mb-0" role="alert">{loadError}</div>}
                 {loading ? <p className="text-muted mb-0" role="status">Loading inspections…</p>
@@ -417,7 +417,7 @@ function InspectionProject({ projectId, user }) {
                                         <td>{row.title}</td>
                                         <td className="text-capitalize">{row.status}</td>
                                         <td><button className="btn btn-sm btn-outline-primary" type="button"
-                                            disabled={selectedId === inspectionIdOf(row)}
+                                            disabled={!isOnline || selectedId === inspectionIdOf(row)}
                                             onClick={() => setSelectedId(inspectionIdOf(row))}>
                                             {selectedId === inspectionIdOf(row) ? "Selected" : "Open inspection"}
                                         </button></td>
@@ -429,13 +429,13 @@ function InspectionProject({ projectId, user }) {
             </section>
 
             {!loadError && selected && <InspectionDetail key={selectedId} inspection={selected} projectId={projectId}
-                user={user} refreshInspections={reload} />}
+                user={user} refreshInspections={reload} isOnline={isOnline} />}
         </>
     );
 }
 
 export default function FieldInspection() {
-    const { projectId, loading, error } = useOutletContext();
+    const { projectId, loading, error, isOnline = true } = useOutletContext();
     const { user } = useAuth();
 
     return (
@@ -444,7 +444,7 @@ export default function FieldInspection() {
             <p className="text-muted mb-4">Manage inspection revisions, client acknowledgements and offline submissions.</p>
             {loading ? <p>Loading project…</p>
                 : error ? <div className="alert alert-warning">Project information is unavailable.</div>
-                : projectId ? <InspectionProject key={`${projectId}:${user?.personId}:${user?.role}`} projectId={projectId} user={user} />
+                : projectId ? <InspectionProject key={`${projectId}:${user?.personId}:${user?.role}`} projectId={projectId} user={user} isOnline={isOnline} />
                 : <div className="alert alert-info">Select an authorised project to view its inspections.</div>}
         </>
     );

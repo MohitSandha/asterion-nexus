@@ -21,11 +21,23 @@ export function projectName(project) {
 export default function MainLayout() {
     const { user, logout } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [isOnline, setIsOnline] = useState(() => navigator.onLine);
     const [projects, setProjects] = useState([]);
     const [projectId, setProjectId] = useState("");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [reload, setReload] = useState(0);
+
+    useEffect(() => {
+        const update = () => setIsOnline(navigator.onLine);
+        window.addEventListener("online", update);
+        window.addEventListener("offline", update);
+        update();
+        return () => {
+            window.removeEventListener("online", update);
+            window.removeEventListener("offline", update);
+        };
+    }, []);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -72,7 +84,7 @@ export default function MainLayout() {
     return (
         <div className="nexus-shell">
             <header className="nexus-header">
-                <div className="d-flex align-items-center gap-3">
+                <div className="nexus-header-group d-flex align-items-center gap-3">
                     <button type="button" className="btn btn-outline-light btn-sm d-lg-none"
                         aria-label="Toggle navigation" aria-expanded={menuOpen}
                         aria-controls="nexus-nav"
@@ -81,7 +93,7 @@ export default function MainLayout() {
                     </button>
                     <span className="nexus-brand">Asterion Nexus</span>
                 </div>
-                <div className="d-flex align-items-center gap-3 flex-wrap">
+                <div className="nexus-header-group d-flex align-items-center gap-3 flex-wrap">
                     <div className="nexus-account">
                         <strong>{user?.name}</strong>
                         <small>{user?.role?.replaceAll("_", " ")}</small>
@@ -105,6 +117,11 @@ export default function MainLayout() {
                 </nav>
 
                 <main className="nexus-content">
+                    {!isOnline && (
+                        <div className="alert alert-warning" role="status">
+                            <strong>Offline.</strong> Keep an already opened inspection on screen and save your observations as an offline draft. Reconnect to synchronise. Other features need an internet connection.
+                        </div>
+                    )}
                     <div className="nexus-project-bar">
                         <label htmlFor="project-select" className="form-label mb-0">
                             Current project
@@ -112,7 +129,7 @@ export default function MainLayout() {
                         <select id="project-select" className="form-select"
                             value={projectId}
                             onChange={event => setProjectId(event.target.value)}
-                            disabled={loading || !projects.length}>
+                            disabled={!isOnline || loading || !projects.length}>
                             {!projects.length && <option value="">
                                 {loading ? "Loading projects…" : "No project available"}
                             </option>}
@@ -123,7 +140,7 @@ export default function MainLayout() {
                             ))}
                         </select>
                         <button type="button" className="btn btn-outline-secondary"
-                            disabled={loading} onClick={() => setReload(value => value + 1)}>
+                            disabled={!isOnline || loading} onClick={() => setReload(value => value + 1)}>
                             Refresh
                         </button>
                     </div>
@@ -133,7 +150,7 @@ export default function MainLayout() {
 
                     <Outlet context={{
                         projects, projectId, selectedProject,
-                        setProjectId, loading, error
+                        setProjectId, loading, error, isOnline
                     }} />
                 </main>
             </div>
