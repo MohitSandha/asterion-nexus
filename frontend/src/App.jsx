@@ -1,25 +1,15 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import MainLayout, { projectName } from "./layouts/MainLayout.jsx";
-import { useOutletContext } from "react-router-dom";
+import MainLayout from "./layouts/MainLayout.jsx";
 import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import KnowledgeManagement from "./pages/KnowledgeManagement.jsx";
 import ProjectCollaboration from "./pages/ProjectCollaboration.jsx";
 import SpecialistAllocation from "./pages/SpecialistAllocation.jsx";
+import FieldInspection from "./pages/FieldInspection.jsx";
 import Projects from "./pages/Projects.jsx";
-
-function UpcomingPage({ title }) {
-    const { selectedProject } = useOutletContext();
-    return (
-        <section className="card p-4">
-            <h1 className="h3">{title}</h1>
-            {selectedProject && <p>{projectName(selectedProject)}</p>}
-            <p className="text-muted mb-0">This page will be connected in the next development stages.</p>
-        </section>
-    );
-}
+import ManagementReporting from "./pages/ManagementReporting.jsx";
 
 export default function App() {
     return (
@@ -34,8 +24,8 @@ export default function App() {
                         <Route path="/knowledge" element={<KnowledgeManagement />} />
                         <Route path="/collaboration" element={<ProjectCollaboration />} />
                         <Route path="/specialists" element={<SpecialistAllocation />} />
-                        <Route path="/inspections" element={<UpcomingPage title="Field Inspection" />} />
-                        <Route path="/reports" element={<UpcomingPage title="Management Reporting" />} />
+                        <Route path="/inspections" element={<FieldInspection />} />
+                        <Route path="/reports" element={<ManagementReporting />} />
                     </Route>
                 </Route>
                 <Route path="*" element={<Navigate to="/dashboard" replace />} />
