@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -7,10 +6,14 @@ import db from "./database/connection.js";
 import helmet from 'helmet';
 import { loginLimiter } from './config/security.js';
 import authRoutes from "./routes/authRoutes.js";
-
-import PersonRepository
-    from "./repositories/PersonRepository.js";
-
+import errorHandler from "./middleware/errorHandler.js";
+import PersonRepository from "./repositories/PersonRepository.js";
+import collaborationRoutes from "./routes/collaborationRoutes.js";
+import specialistRoutes from "./routes/specialistRoutes.js";
+import inspectionRoutes from "./routes/inspectionRoutes.js";
+import reportingRoutes from "./routes/reportingRoutes.js";
+import projectRoutes from "./routes/projectRoutes.js";
+import knowledgeRoutes from "./routes/knowledgeRoutes.js";
 
 const personRepository = new PersonRepository(db);
 dotenv.config();
@@ -39,9 +42,28 @@ app.get("/api/health", (req, res) => {
         message: "Backend is running"
     });
 });
+
+
+app.use("/api/projects", projectRoutes);
+app.use("/api/projects", knowledgeRoutes);
+app.use("/api", collaborationRoutes);
+app.use("/api", specialistRoutes);
+app.use("/api", inspectionRoutes);
+app.use("/api", reportingRoutes);
+
 // Limit login requests
 app.use('/api/auth/login', loginLimiter);
+// Handle unknown endpoints
+app.use((req, res) => {
 
+    res.status(404).json({
+        error: "Endpoint not found"
+    });
+
+});
+
+// Centralised error handling
+app.use(errorHandler);
 // Start server
 app.listen(PORT, () => {
     console.log(`Asterion Nexus API running on port ${PORT}`);

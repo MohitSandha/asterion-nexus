@@ -1,0 +1,488 @@
+
+> backend@1.0.0 test
+> node --test
+
+[32m✔ Verified user with project policy can view a linked resource [90m(0.749625ms)[39m[39m
+[32m✔ Missing active membership [90m(0.0975ms)[39m[39m
+[32m✔ Missing HR record [90m(0.072958ms)[39m[39m
+[32m✔ Unknown role [90m(0.056416ms)[39m[39m
+[32m✔ Wrong project role [90m(0.074042ms)[39m[39m
+[32m✔ Approval belongs to another project [90m(0.051125ms)[39m[39m
+[32m✔ Expired approval [90m(0.061167ms)[39m[39m
+[32m✔ Future approval [90m(0.05075ms)[39m[39m
+[32m✔ Invalid date [90m(0.065209ms)[39m[39m
+[32m✔ Missing policy [90m(0.102833ms)[39m[39m
+[32m✔ Other project policy [90m(0.070583ms)[39m[39m
+[32m✔ Unlinked resource [90m(0.083917ms)[39m[39m
+[32m✔ Active restriction [90m(0.05575ms)[39m[39m
+[32m✔ Resource denial overrides project allowance [90m(0.225375ms)[39m[39m
+[32m✔ Contradictory current client records are conflicting [90m(1.104417ms)[39m[39m
+[32m✔ Explicit policy cannot give an engineer publishing rights [90m(0.1335ms)[39m[39m
+[32m✔ Project permission works without a resource ID [90m(0.128292ms)[39m[39m
+SQLite database connected successfully
+▶ Authentication Service
+  [32m✔ Valid login [90m(67.323625ms)[39m[39m
+  [32m✔ Invalid password [90m(62.784833ms)[39m[39m
+  [32m✔ Unknown email [90m(62.9195ms)[39m[39m
+  [32m✔ Empty credentials [90m(0.111042ms)[39m[39m
+  [32m✔ Valid JWT [90m(63.31775ms)[39m[39m
+  [32m✔ JWT expiry [90m(62.335792ms)[39m[39m
+  [32m✔ Inactive account [90m(61.993666ms)[39m[39m
+[32m✔ Authentication Service [90m(462.080417ms)[39m[39m
+[32m✔ BR01: Published document cannot be edited [90m(4.414333ms)[39m[39m
+[32m✔ BR01: New revision preserves published original [90m(0.194208ms)[39m[39m
+[32m✔ BR02: Unapproved document cannot be published [90m(0.087625ms)[39m[39m
+[32m✔ BR02: Rejected document cannot be published [90m(0.097583ms)[39m[39m
+[32m✔ BR02: Review of another version cannot approve document [90m(0.103291ms)[39m[39m
+[32m✔ BR05: Certification covers entire reservation [90m(0.27175ms)[39m[39m
+[32m✔ BR05: Certification expires during assignment [90m(0.077666ms)[39m[39m
+[32m✔ BR06: Detect overlapping reservations [90m(0.094125ms)[39m[39m
+[32m✔ BR06: Adjacent reservations do not overlap [90m(0.07525ms)[39m[39m
+[32m✔ BR06: Different specialists may work simultaneously [90m(0.107666ms)[39m[39m
+[32m✔ BR07: Missing client acceptance prevents confirmation [90m(0.177041ms)[39m[39m
+[32m✔ BR07: Acceptance for another specialist is invalid [90m(0.180542ms)[39m[39m
+[32m✔ BR07: Amending reservation invalidates old acceptance [90m(0.148ms)[39m[39m
+[32m✔ BR07: Matching acceptance permits domain confirmation [90m(0.072417ms)[39m[39m
+[32m✔ BR12: Restricted metrics excluded from report output [90m(1.979ms)[39m[39m
+[32m✔ Create valid project decision [90m(3.494916ms)[39m[39m
+[32m✔ Create pending decision by default [90m(0.097166ms)[39m[39m
+[32m✔ Reject empty decision description [90m(0.22075ms)[39m[39m
+[32m✔ Reject invalid project identifier [90m(0.078542ms)[39m[39m
+[32m✔ Reject invalid recorder identifier [90m(0.067875ms)[39m[39m
+[32m✔ Reject invalid decision status [90m(0.062167ms)[39m[39m
+[32m✔ Update pending decision description [90m(0.076083ms)[39m[39m
+[32m✔ Approve pending decision [90m(0.062958ms)[39m[39m
+[32m✔ Reject pending decision [90m(0.077209ms)[39m[39m
+[32m✔ Prevent modification of approved decision [90m(0.18625ms)[39m[39m
+[32m✔ Prevent modification of rejected decision [90m(0.077083ms)[39m[39m
+[32m✔ Prevent rejection of approved decision [90m(0.063416ms)[39m[39m
+[32m✔ Prevent approval of rejected decision [90m(0.053833ms)[39m[39m
+[32m✔ Prevent repeated approval [90m(0.058166ms)[39m[39m
+[32m✔ Hydrate existing approved decision [90m(0.046833ms)[39m[39m
+[32m✔ Serialise project decision [90m(0.326041ms)[39m[39m
+[32m✔ Generate entity UUID automatically [90m(1.716458ms)[39m[39m
+[32m✔ Prevent direct BaseEntity instantiation [90m(1.803292ms)[39m[39m
+[32m✔ Reject invalid entity UUID [90m(0.257458ms)[39m[39m
+[32m✔ Compare entities with matching identifiers [90m(0.17175ms)[39m[39m
+[32m✔ Distinguish different entity types [90m(0.166292ms)[39m[39m
+[32m✔ Reject missing mandatory value [90m(0.136709ms)[39m[39m
+[32m✔ Validate non-empty string [90m(0.143834ms)[39m[39m
+[32m✔ Validate email address [90m(0.125791ms)[39m[39m
+[32m✔ Reject invalid email address [90m(0.244625ms)[39m[39m
+[32m✔ Reject negative integer [90m(0.115166ms)[39m[39m
+[32m✔ Accept valid enumeration value [90m(0.068ms)[39m[39m
+[32m✔ Reject invalid enumeration value [90m(0.051875ms)[39m[39m
+[32m✔ Accept valid date range [90m(0.874708ms)[39m[39m
+[32m✔ Reject invalid date range [90m(0.490375ms)[39m[39m
+[32m✔ Prevent modification of enumerations [90m(0.17675ms)[39m[39m
+[32m✔ Reject invalid foreign key reference [90m(5.947208ms)[39m[39m
+[32m✔ Reject duplicate project membership [90m(1.995375ms)[39m[39m
+[32m✔ Reject invalid reservation interval [90m(3.739334ms)[39m[39m
+[32m✔ Reject overlapping confirmed reservations [90m(2.551292ms)[39m[39m
+[32m✔ Allow adjacent reservations [90m(1.736958ms)[39m[39m
+[32m✔ Reject confirmation of overlapping reservation [90m(2.4375ms)[39m[39m
+[32m✔ Prevent modification of published documents [90m(2.843792ms)[39m[39m
+[32m✔ Prevent deletion of published documents [90m(3.097291ms)[39m[39m
+[32m✔ Prevent modification of signed inspection [90m(3.167792ms)[39m[39m
+[32m✔ Prevent deletion of signed inspection [90m(2.506792ms)[39m[39m
+[32m✔ Prevent modification of client signature [90m(2.002709ms)[39m[39m
+[32m✔ Reject duplicate offline submission key [90m(1.400458ms)[39m[39m
+[32m✔ Rollback transaction when an operation fails [90m(2.441625ms)[39m[39m
+[32m✔ Prevent modification of audit records [90m(3.521375ms)[39m[39m
+[32m✔ Verify SQLite database integrity [90m(1.734834ms)[39m[39m
+[32m✔ Verify no foreign key violations exist [90m(1.262083ms)[39m[39m
+[32m✔ Verify all 23 database tables exist [90m(1.224041ms)[39m[39m
+[32m✔ Create active allow policy [90m(6.247125ms)[39m[39m
+[32m✔ Create explicit deny policy [90m(0.134625ms)[39m[39m
+[32m✔ Reject policy without project or resource [90m(0.312625ms)[39m[39m
+[32m✔ Reject invalid permission [90m(0.089125ms)[39m[39m
+[32m✔ Reject invalid policy effect [90m(0.07825ms)[39m[39m
+[32m✔ Match project-scoped policy [90m(0.092916ms)[39m[39m
+[32m✔ Reject policy for another person [90m(0.061292ms)[39m[39m
+[32m✔ Reject policy for another project [90m(0.070416ms)[39m[39m
+[32m✔ Reject policy for another permission [90m(0.0685ms)[39m[39m
+[32m✔ Match resource-scoped policy [90m(0.1035ms)[39m[39m
+[32m✔ Reject policy for another resource [90m(0.071416ms)[39m[39m
+[32m✔ Inactive policy does not apply [90m(0.062125ms)[39m[39m
+[32m✔ Reactivate access policy [90m(0.056583ms)[39m[39m
+[32m✔ Create valid authority statement [90m(0.117959ms)[39m[39m
+[32m✔ Reject invalid authority source [90m(0.056833ms)[39m[39m
+[32m✔ Reject reversed authority dates [90m(0.064625ms)[39m[39m
+[32m✔ Require project for project role authority [90m(0.052416ms)[39m[39m
+[32m✔ Identify currently valid authority [90m(0.056959ms)[39m[39m
+[32m✔ Identify expired authority [90m(0.041917ms)[39m[39m
+[32m✔ Identify authority not yet valid [90m(0.039209ms)[39m[39m
+[32m✔ Support authority without expiry [90m(0.040042ms)[39m[39m
+[32m✔ Detect conflicting authority values [90m(0.088917ms)[39m[39m
+[32m✔ Matching authority values do not conflict [90m(0.069ms)[39m[39m
+[32m✔ Different persons do not create authority conflict [90m(0.056375ms)[39m[39m
+[32m✔ Expired statement does not create current conflict [90m(0.057166ms)[39m[39m
+[32m✔ Different project scopes do not conflict [90m(0.064083ms)[39m[39m
+[32m✔ Create active resource restriction [90m(0.117875ms)[39m[39m
+[32m✔ Reject invalid restriction type [90m(0.048292ms)[39m[39m
+[32m✔ Reject empty restriction reason [90m(0.056625ms)[39m[39m
+[32m✔ Match restriction to correct resource [90m(0.04725ms)[39m[39m
+[32m✔ Restriction does not apply to another resource [90m(0.037583ms)[39m[39m
+[32m✔ Inactive restriction does not apply [90m(0.04325ms)[39m[39m
+[32m✔ Reactivate resource restriction [90m(0.047333ms)[39m[39m
+[32m✔ Create granted access evaluation [90m(0.083084ms)[39m[39m
+[32m✔ Create denied access evaluation [90m(0.047625ms)[39m[39m
+[32m✔ Prevent grant with conflicting authority [90m(0.245292ms)[39m[39m
+[32m✔ Prevent grant with unknown authority [90m(0.054917ms)[39m[39m
+[32m✔ Preserve conflicting authority in denied result [90m(0.051291ms)[39m[39m
+[32m✔ Access evaluation is immutable [90m(0.052042ms)[39m[39m
+[32m✔ Serialise access evaluation [90m(0.563667ms)[39m[39m
+[32m✔ Recognised role [90m(1.100208ms)[39m[39m
+[32m✔ Unknown role rejected [90m(0.067417ms)[39m[39m
+[32m✔ Retrieve HR employment status [90m(0.115042ms)[39m[39m
+[32m✔ Retrieve project membership [90m(0.053792ms)[39m[39m
+[32m✔ Retrieve project role [90m(0.057042ms)[39m[39m
+[32m✔ Retrieve client authorisation [90m(0.049167ms)[39m[39m
+[32m✔ Project authority isolation [90m(0.051375ms)[39m[39m
+[32m✔ Unknown person has no authority [90m(0.043667ms)[39m[39m
+[32m✔ Create draft inspection [90m(6.557417ms)[39m[39m
+[32m✔ Reject empty inspection title [90m(0.517416ms)[39m[39m
+[32m✔ Rename draft inspection [90m(0.227417ms)[39m[39m
+[32m✔ Submit draft inspection [90m(0.196833ms)[39m[39m
+[32m✔ Prevent repeated inspection submission [90m(0.198375ms)[39m[39m
+[32m✔ Prevent renaming submitted inspection [90m(0.24075ms)[39m[39m
+[32m✔ Mark inspection signed using signed revision [90m(1.107708ms)[39m[39m
+[32m✔ Reject unsigned revision when signing inspection [90m(0.368042ms)[39m[39m
+[32m✔ Reject revision belonging to another inspection [90m(0.289333ms)[39m[39m
+[32m✔ Reopen signed inspection using new revision [90m(0.997ms)[39m[39m
+[32m✔ Create unsigned first revision [90m(0.099792ms)[39m[39m
+[32m✔ Reject invalid revision number [90m(0.073833ms)[39m[39m
+[32m✔ Reject parent on first revision [90m(0.07025ms)[39m[39m
+[32m✔ Require parent for subsequent revisions [90m(0.045459ms)[39m[39m
+[32m✔ Prevent self-referencing parent revision [90m(0.056708ms)[39m[39m
+[32m✔ Generate SHA-256 inspection content hash [90m(0.1075ms)[39m[39m
+[32m✔ Reject mismatched stored inspection hash [90m(0.061292ms)[39m[39m
+[32m✔ Update unsigned revision content [90m(0.085958ms)[39m[39m
+[32m✔ Preserve inspection content whitespace [90m(0.052334ms)[39m[39m
+[32m✔ Sign inspection revision [90m(0.05875ms)[39m[39m
+[32m✔ Prevent modification of signed revision [90m(0.065ms)[39m[39m
+[32m✔ Prevent repeated signing [90m(0.085333ms)[39m[39m
+[32m✔ Reject signature for another revision [90m(0.063208ms)[39m[39m
+[32m✔ Reject signature with mismatched content hash [90m(0.065583ms)[39m[39m
+[32m✔ Create next inspection revision [90m(0.071917ms)[39m[39m
+[32m✔ Create valid client signature [90m(0.048875ms)[39m[39m
+[32m✔ Match signature to inspection revision [90m(0.051833ms)[39m[39m
+[32m✔ Detect content changed after signature creation [90m(0.044209ms)[39m[39m
+[32m✔ Reject invalid signature content hash [90m(0.068542ms)[39m[39m
+[32m✔ Reject signature predating revision creation [90m(0.068292ms)[39m[39m
+[32m✔ Create pending synchronisation submission [90m(0.157125ms)[39m[39m
+[32m✔ Generate submission payload hash [90m(0.053666ms)[39m[39m
+[32m✔ Reject incorrect submission payload hash [90m(0.054ms)[39m[39m
+[32m✔ Detect identical duplicate submission [90m(0.10475ms)[39m[39m
+[32m✔ Detect reused key with different payload [90m(0.074917ms)[39m[39m
+[32m✔ Detect reused key with different inspection [90m(0.060125ms)[39m[39m
+[32m✔ Scope idempotency keys to individual users [90m(0.069375ms)[39m[39m
+[32m✔ Detect outdated base revision [90m(0.056667ms)[39m[39m
+[32m✔ Accept matching base revision [90m(0.042209ms)[39m[39m
+[32m✔ Mark submission successfully synced [90m(0.069417ms)[39m[39m
+[32m✔ Mark submission as conflict [90m(0.046542ms)[39m[39m
+[32m✔ Mark submission as failed [90m(0.047875ms)[39m[39m
+[32m✔ Prevent reprocessing completed submission [90m(0.052917ms)[39m[39m
+[32m✔ Require result revision for synced submission [90m(0.06975ms)[39m[39m
+[32m✔ Reject base revision without inspection [90m(0.051917ms)[39m[39m
+[32m✔ IKnowledgeManagement: prevents direct instantiation [90m(0.977959ms)[39m[39m
+[32m✔ IKnowledgeManagement: rejects missing methods [90m(0.107959ms)[39m[39m
+[32m✔ IKnowledgeManagement: rejects inherited placeholders [90m(0.08025ms)[39m[39m
+[32m✔ IKnowledgeManagement: accepts complete implementation [90m(0.077083ms)[39m[39m
+[32m✔ IProjectCollaboration: prevents direct instantiation [90m(0.062708ms)[39m[39m
+[32m✔ IProjectCollaboration: rejects missing methods [90m(0.044ms)[39m[39m
+[32m✔ IProjectCollaboration: rejects inherited placeholders [90m(0.048083ms)[39m[39m
+[32m✔ IProjectCollaboration: accepts complete implementation [90m(0.04225ms)[39m[39m
+[32m✔ ISpecialistAllocation: prevents direct instantiation [90m(0.06325ms)[39m[39m
+[32m✔ ISpecialistAllocation: rejects missing methods [90m(0.087083ms)[39m[39m
+[32m✔ ISpecialistAllocation: rejects inherited placeholders [90m(0.056667ms)[39m[39m
+[32m✔ ISpecialistAllocation: accepts complete implementation [90m(0.039583ms)[39m[39m
+[32m✔ IFieldInspection: prevents direct instantiation [90m(0.045709ms)[39m[39m
+[32m✔ IFieldInspection: rejects missing methods [90m(0.035125ms)[39m[39m
+[32m✔ IFieldInspection: rejects inherited placeholders [90m(0.048209ms)[39m[39m
+[32m✔ IFieldInspection: accepts complete implementation [90m(0.03125ms)[39m[39m
+[32m✔ IAccessGovernance: prevents direct instantiation [90m(0.039584ms)[39m[39m
+[32m✔ IAccessGovernance: rejects missing methods [90m(0.037584ms)[39m[39m
+[32m✔ IAccessGovernance: rejects inherited placeholders [90m(0.035ms)[39m[39m
+[32m✔ IAccessGovernance: accepts complete implementation [90m(0.027209ms)[39m[39m
+[32m✔ IManagementReporting: prevents direct instantiation [90m(0.037666ms)[39m[39m
+[32m✔ IManagementReporting: rejects missing methods [90m(0.044792ms)[39m[39m
+[32m✔ IManagementReporting: rejects inherited placeholders [90m(0.03475ms)[39m[39m
+[32m✔ IManagementReporting: accepts complete implementation [90m(0.041833ms)[39m[39m
+[32m✔ IHRSource: prevents direct instantiation [90m(0.052583ms)[39m[39m
+[32m✔ IHRSource: rejects missing methods [90m(0.033208ms)[39m[39m
+[32m✔ IHRSource: rejects inherited placeholders [90m(0.0345ms)[39m[39m
+[32m✔ IHRSource: accepts complete implementation [90m(0.03275ms)[39m[39m
+[32m✔ IProjectSource: prevents direct instantiation [90m(0.0375ms)[39m[39m
+[32m✔ IProjectSource: rejects missing methods [90m(0.03775ms)[39m[39m
+[32m✔ IProjectSource: rejects inherited placeholders [90m(0.03525ms)[39m[39m
+[32m✔ IProjectSource: accepts complete implementation [90m(0.029708ms)[39m[39m
+[32m✔ IClientAuthoritySource: prevents direct instantiation [90m(0.038416ms)[39m[39m
+[32m✔ IClientAuthoritySource: rejects missing methods [90m(0.03775ms)[39m[39m
+[32m✔ IClientAuthoritySource: rejects inherited placeholders [90m(0.044125ms)[39m[39m
+[32m✔ IClientAuthoritySource: accepts complete implementation [90m(0.032208ms)[39m[39m
+[32m✔ IReservationRepository: prevents direct instantiation [90m(0.040834ms)[39m[39m
+[32m✔ IReservationRepository: rejects missing methods [90m(0.0325ms)[39m[39m
+[32m✔ IReservationRepository: rejects inherited placeholders [90m(0.035125ms)[39m[39m
+[32m✔ IReservationRepository: accepts complete implementation [90m(0.02875ms)[39m[39m
+[32m✔ IAuditTrail: prevents direct instantiation [90m(0.038542ms)[39m[39m
+[32m✔ IAuditTrail: rejects missing methods [90m(0.256167ms)[39m[39m
+[32m✔ IAuditTrail: rejects inherited placeholders [90m(0.168916ms)[39m[39m
+[32m✔ IAuditTrail: accepts complete implementation [90m(0.111333ms)[39m[39m
+[32m✔ Reject null component instance [90m(0.172417ms)[39m[39m
+[32m✔ Reject invalid interface contract [90m(0.141ms)[39m[39m
+[32m✔ Reject non-function interface implementation [90m(0.134125ms)[39m[39m
+[32m✔ Reject partially implemented business component [90m(0.126875ms)[39m[39m
+[32m✔ Accept explicitly overridden interface methods [90m(0.103458ms)[39m[39m
+[32m✔ Reject invocation of synchronous placeholder [90m(0.180167ms)[39m[39m
+[32m✔ Reject invocation of asynchronous placeholder [90m(0.246334ms)[39m[39m
+[32m✔ Create valid knowledge resource [90m(5.16475ms)[39m[39m
+[32m✔ Reject empty resource title [90m(0.522ms)[39m[39m
+[32m✔ Rename knowledge resource [90m(0.180791ms)[39m[39m
+[32m✔ Identify confidential resource [90m(0.164542ms)[39m[39m
+[32m✔ Create draft document version [90m(0.832958ms)[39m[39m
+[32m✔ Reject invalid version number [90m(0.18725ms)[39m[39m
+[32m✔ Generate SHA-256 content hash [90m(0.345959ms)[39m[39m
+[32m✔ Reject mismatched stored content hash [90m(0.207833ms)[39m[39m
+[32m✔ Update draft content and regenerate hash [90m(0.133042ms)[39m[39m
+[32m✔ Preserve original document whitespace [90m(0.116334ms)[39m[39m
+[32m✔ Submit draft document for review [90m(0.095166ms)[39m[39m
+[32m✔ Prevent editing document under review [90m(0.082916ms)[39m[39m
+[32m✔ Approve document under review [90m(0.13025ms)[39m[39m
+[32m✔ Reject document under review [90m(0.063875ms)[39m[39m
+[32m✔ Reject review for another document version [90m(0.094167ms)[39m[39m
+[32m✔ Publish approved document [90m(0.114792ms)[39m[39m
+[32m✔ Prevent publication of draft document [90m(0.06175ms)[39m[39m
+[32m✔ Prevent publication of rejected document [90m(0.065667ms)[39m[39m
+[32m✔ Prevent modification of published document [90m(0.07325ms)[39m[39m
+[32m✔ Prevent repeated publication [90m(0.067125ms)[39m[39m
+[32m✔ Require publication date for published version [90m(0.070084ms)[39m[39m
+[32m✔ Preserve published version when creating new revision [90m(0.082917ms)[39m[39m
+[32m✔ Identify approved review decision [90m(0.050708ms)[39m[39m
+[32m✔ Identify rejected review decision [90m(0.066375ms)[39m[39m
+[32m✔ Reject invalid review outcome [90m(0.06325ms)[39m[39m
+[32m✔ Create project-resource association [90m(0.071167ms)[39m[39m
+[32m✔ Compare associations using composite identity [90m(0.051708ms)[39m[39m
+[32m✔ Create active resource restriction [90m(0.109ms)[39m[39m
+[32m✔ Deactivate resource restriction [90m(0.048666ms)[39m[39m
+[32m✔ Reactivate resource restriction [90m(0.050042ms)[39m[39m
+[32m✔ Convert snake_case to camelCase [90m(1.285917ms)[39m[39m
+[32m✔ Convert camelCase to snake_case [90m(0.11725ms)[39m[39m
+[32m✔ Convert SQLite integer 1 to true [90m(0.057666ms)[39m[39m
+[32m✔ Convert SQLite integer 0 to false [90m(0.052666ms)[39m[39m
+[32m✔ Reject invalid SQLite Boolean [90m(0.262375ms)[39m[39m
+[32m✔ Parse persistent JSON [90m(0.266416ms)[39m[39m
+[32m✔ Reject invalid persistent JSON [90m(0.065083ms)[39m[39m
+[32m✔ Preserve null database results [90m(0.081042ms)[39m[39m
+[32m✔ Convert Boolean properties to SQLite integers [90m(0.088167ms)[39m[39m
+[32m✔ Map database person to Person instance [90m(2.896625ms)[39m[39m
+[32m✔ Reject persistent person without identity [90m(0.095459ms)[39m[39m
+[32m✔ Preserve person identity during round trip [90m(0.127833ms)[39m[39m
+[32m✔ Map account Boolean and preserve internal password hash [90m(0.215417ms)[39m[39m
+[32m✔ Map project into validated domain object [90m(0.091166ms)[39m[39m
+[32m✔ Map inactive project membership [90m(0.089167ms)[39m[39m
+[32m✔ Map document version and verify integrity [90m(0.386125ms)[39m[39m
+[32m✔ Reject corrupted persistent document content [90m(0.079917ms)[39m[39m
+[32m✔ Preserve document content whitespace [90m(0.059167ms)[39m[39m
+[32m✔ Map approved project decision [90m(0.074292ms)[39m[39m
+[32m✔ Map reservation Boolean and revision number [90m(0.132125ms)[39m[39m
+[32m✔ Map inspection record [90m(0.073959ms)[39m[39m
+[32m✔ Map unsigned inspection revision [90m(0.121625ms)[39m[39m
+[32m✔ Map active access policy [90m(0.087584ms)[39m[39m
+[32m✔ Map restricted report metric [90m(0.071625ms)[39m[39m
+[32m✔ Map audit details from JSON [90m(0.133292ms)[39m[39m
+[32m✔ Preserve audit record during round trip [90m(0.079375ms)[39m[39m
+[32m✔ Person: persistence round trip [90m(2.576541ms)[39m[39m
+[32m✔ UserAccount: persistence round trip [90m(0.303584ms)[39m[39m
+[32m✔ Project: persistence round trip [90m(0.145125ms)[39m[39m
+[32m✔ ProjectMembership: persistence round trip [90m(0.137417ms)[39m[39m
+[32m✔ KnowledgeResource: persistence round trip [90m(0.155334ms)[39m[39m
+[32m✔ DocumentVersion: persistence round trip [90m(0.21025ms)[39m[39m
+[32m✔ ReviewDecision: persistence round trip [90m(0.113084ms)[39m[39m
+[32m✔ ProjectResource: persistence round trip [90m(0.084542ms)[39m[39m
+[32m✔ ResourceRestriction: persistence round trip [90m(0.128458ms)[39m[39m
+[32m✔ ProjectDecision: persistence round trip [90m(0.165416ms)[39m[39m
+[32m✔ SpecialistProfile: persistence round trip [90m(0.123084ms)[39m[39m
+[32m✔ Certification: persistence round trip [90m(0.161167ms)[39m[39m
+[32m✔ SpecialistReservation: persistence round trip [90m(0.157333ms)[39m[39m
+[32m✔ ClientAcceptance: persistence round trip [90m(0.133375ms)[39m[39m
+[32m✔ InspectionRecord: persistence round trip [90m(0.111167ms)[39m[39m
+[32m✔ InspectionRevision: persistence round trip [90m(0.163834ms)[39m[39m
+[32m✔ ClientSignature: persistence round trip [90m(0.125209ms)[39m[39m
+[32m✔ SyncSubmission: persistence round trip [90m(0.172667ms)[39m[39m
+[32m✔ AccessPolicy: persistence round trip [90m(0.123416ms)[39m[39m
+[32m✔ AuthorityStatement: persistence round trip [90m(0.159958ms)[39m[39m
+[32m✔ ManagementReport: persistence round trip [90m(0.138417ms)[39m[39m
+[32m✔ ReportMetric: persistence round trip [90m(0.102125ms)[39m[39m
+[32m✔ AuditLog: persistence round trip [90m(0.187583ms)[39m[39m
+[32m✔ Create valid management report [90m(7.681667ms)[39m[39m
+[32m✔ Reject invalid report type [90m(0.536709ms)[39m[39m
+[32m✔ Reject reversed reporting period [90m(0.359875ms)[39m[39m
+[32m✔ Reject invalid calendar date [90m(0.171625ms)[39m[39m
+[32m✔ Allow single-day reporting period [90m(0.202ms)[39m[39m
+[32m✔ Identify date within reporting period [90m(0.1715ms)[39m[39m
+[32m✔ Include reporting period boundaries [90m(0.235417ms)[39m[39m
+[32m✔ Reject date outside reporting period [90m(0.16025ms)[39m[39m
+[32m✔ Identify report creator [90m(0.194167ms)[39m[39m
+[32m✔ Return only authorised report metrics [90m(1.012958ms)[39m[39m
+[32m✔ Reject metric belonging to another report [90m(0.224834ms)[39m[39m
+[32m✔ Reject invalid metric collection [90m(0.163792ms)[39m[39m
+[32m✔ Create restricted metric by default [90m(0.111ms)[39m[39m
+[32m✔ Reject empty metric name [90m(0.132042ms)[39m[39m
+[32m✔ Reject non-numeric metric value [90m(0.129084ms)[39m[39m
+[32m✔ Reject non-finite metric values [90m(0.204958ms)[39m[39m
+[32m✔ Support decimal metric values [90m(0.12125ms)[39m[39m
+[32m✔ Authorise restricted metric [90m(0.113375ms)[39m[39m
+[32m✔ Restrict previously authorised metric [90m(1.997333ms)[39m[39m
+[32m✔ Prevent restricted metric disclosure [90m(0.120125ms)[39m[39m
+[32m✔ Serialise authorised public metric [90m(0.063333ms)[39m[39m
+[32m✔ Reject invalid disclosure status [90m(0.055625ms)[39m[39m
+[32m✔ Create valid audit record [90m(0.150791ms)[39m[39m
+[32m✔ Reject invalid audit action [90m(0.04375ms)[39m[39m
+[32m✔ Support system-generated audit records [90m(0.041125ms)[39m[39m
+[32m✔ Support audit records without entity ID [90m(0.036417ms)[39m[39m
+[32m✔ Match audit record to correct entity [90m(0.045083ms)[39m[39m
+[32m✔ Identify person responsible for audit action [90m(0.037ms)[39m[39m
+[32m✔ Audit record cannot be modified [90m(0.095208ms)[39m[39m
+[32m✔ Protect audit details from original object mutation [90m(0.063083ms)[39m[39m
+[32m✔ Protect audit details returned by getter [90m(0.059834ms)[39m[39m
+[32m✔ Reject invalid audit details [90m(0.045208ms)[39m[39m
+[32m✔ Reject circular audit details [90m(6.437458ms)[39m[39m
+[32m✔ Protect audit details during serialisation [90m(0.158542ms)[39m[39m
+SQLite database connected successfully
+[32m✔ Retrieve sample persons [90m(0.6835ms)[39m[39m
+[32m✔ Find project manager by email [90m(0.2235ms)[39m[39m
+[32m✔ Retrieve projects [90m(0.126334ms)[39m[39m
+[32m✔ Retrieve knowledge resources [90m(0.106333ms)[39m[39m
+[32m✔ Search knowledge resources [90m(0.1055ms)[39m[39m
+[32m✔ Retrieve specialist profiles [90m(0.115375ms)[39m[39m
+[32m✔ Detect overlapping reservation [90m(0.177167ms)[39m[39m
+[32m✔ Retrieve project decisions [90m(0.147833ms)[39m[39m
+[32m✔ Retrieve inspection records [90m(0.196916ms)[39m[39m
+[32m✔ Verify project manager membership [90m(0.237792ms)[39m[39m
+[32m✔ Retrieve project statistics [90m(0.105666ms)[39m[39m
+[32m✔ Retrieve audit records for unknown entity [90m(0.075167ms)[39m[39m
+SQLite database connected successfully
+[32m✔ SpecialistRepository satisfies reservation contract [90m(0.406459ms)[39m[39m
+[32m✔ AuditRepository satisfies audit trail contract [90m(0.085583ms)[39m[39m
+SQLite database connected successfully
+[32m✔ Persist and retrieve Person domain object [90m(7.351916ms)[39m[39m
+[32m✔ Return null for unknown person [90m(3.464792ms)[39m[39m
+[32m✔ Persist and retrieve Project domain object [90m(1.59475ms)[39m[39m
+[32m✔ Persist project decision lifecycle [90m(1.582709ms)[39m[39m
+[32m✔ Prevent persistent modification of finalised decision [90m(4.141541ms)[39m[39m
+[32m✔ Persist report and authorised metric [90m(3.371459ms)[39m[39m
+[32m✔ Persist audit record with original identity [90m(1.691416ms)[39m[39m
+[32m✔ Database integrity preserved after integration [90m(2.231084ms)[39m[39m
+SQLite database connected successfully
+persons: 8 records validated
+user_accounts: 8 records validated
+projects: 3 records validated
+project_memberships: 10 records validated
+knowledge_resources: 4 records validated
+document_versions: 5 records validated
+review_decisions: 3 records validated
+project_resources: 4 records validated
+resource_restrictions: 0 records validated
+project_decisions: 3 records validated
+specialist_profiles: 3 records validated
+certifications: 4 records validated
+specialist_reservations: 3 records validated
+client_acceptances: 1 records validated
+inspection_records: 2 records validated
+inspection_revisions: 3 records validated
+client_signatures: 0 records validated
+sync_submissions: 0 records validated
+access_policies: 0 records validated
+authority_statements: 0 records validated
+management_reports: 0 records validated
+report_metrics: 0 records validated
+audit_logs: 0 records validated
+[32m✔ persons: validate persistent records [90m(1.888291ms)[39m[39m
+[32m✔ user_accounts: validate persistent records [90m(0.377708ms)[39m[39m
+[32m✔ projects: validate persistent records [90m(0.195375ms)[39m[39m
+[32m✔ project_memberships: validate persistent records [90m(0.250416ms)[39m[39m
+[32m✔ knowledge_resources: validate persistent records [90m(0.198458ms)[39m[39m
+[32m✔ document_versions: validate persistent records [90m(0.749917ms)[39m[39m
+[32m✔ review_decisions: validate persistent records [90m(0.156125ms)[39m[39m
+[32m✔ project_resources: validate persistent records [90m(0.144667ms)[39m[39m
+[32m✔ resource_restrictions: validate persistent records [90m(0.099542ms)[39m[39m
+[32m✔ project_decisions: validate persistent records [90m(0.201541ms)[39m[39m
+[32m✔ specialist_profiles: validate persistent records [90m(0.149375ms)[39m[39m
+[32m✔ certifications: validate persistent records [90m(0.22275ms)[39m[39m
+[32m✔ specialist_reservations: validate persistent records [90m(0.207542ms)[39m[39m
+[32m✔ client_acceptances: validate persistent records [90m(0.124083ms)[39m[39m
+[32m✔ inspection_records: validate persistent records [90m(0.117541ms)[39m[39m
+[32m✔ inspection_revisions: validate persistent records [90m(0.235583ms)[39m[39m
+[32m✔ client_signatures: validate persistent records [90m(0.052917ms)[39m[39m
+[32m✔ sync_submissions: validate persistent records [90m(0.055083ms)[39m[39m
+[32m✔ access_policies: validate persistent records [90m(0.05575ms)[39m[39m
+[32m✔ authority_statements: validate persistent records [90m(0.052ms)[39m[39m
+[32m✔ management_reports: validate persistent records [90m(0.074167ms)[39m[39m
+[32m✔ report_metrics: validate persistent records [90m(0.056667ms)[39m[39m
+[32m✔ audit_logs: validate persistent records [90m(0.043958ms)[39m[39m
+[32m✔ All persistent tables have mapping definitions [90m(0.392375ms)[39m[39m
+[32m✔ SQLite database integrity is valid [90m(0.363666ms)[39m[39m
+[32m✔ No foreign key violations exist [90m(0.081667ms)[39m[39m
+[32m✔ Create active specialist profile [90m(1.437708ms)[39m[39m
+[32m✔ Reject negative experience [90m(0.21475ms)[39m[39m
+[32m✔ Reject empty specialist expertise [90m(0.071333ms)[39m[39m
+[32m✔ Update specialist expertise [90m(0.067792ms)[39m[39m
+[32m✔ Deactivate and reactivate specialist [90m(0.080334ms)[39m[39m
+[32m✔ Create valid certification [90m(0.737542ms)[39m[39m
+[32m✔ Reject reversed certification dates [90m(0.100583ms)[39m[39m
+[32m✔ Reject invalid calendar date [90m(0.086458ms)[39m[39m
+[32m✔ Certification valid on assignment date [90m(0.091667ms)[39m[39m
+[32m✔ Certification invalid before issue date [90m(0.105125ms)[39m[39m
+[32m✔ Certification invalid after expiry date [90m(0.070958ms)[39m[39m
+[32m✔ Certification valid on expiry date [90m(0.048959ms)[39m[39m
+[32m✔ Certification covers entire assignment [90m(0.076208ms)[39m[39m
+[32m✔ Certification expires during assignment [90m(0.043041ms)[39m[39m
+[32m✔ Create pending reservation [90m(0.14425ms)[39m[39m
+[32m✔ Reject reversed reservation interval [90m(0.06475ms)[39m[39m
+[32m✔ Reject zero-duration reservation [90m(0.060417ms)[39m[39m
+[32m✔ Calculate reservation duration [90m(0.047917ms)[39m[39m
+[32m✔ Detect overlapping reservations [90m(0.084875ms)[39m[39m
+[32m✔ Permit adjacent reservation intervals [90m(0.047042ms)[39m[39m
+[32m✔ Different specialists do not conflict [90m(0.04925ms)[39m[39m
+[32m✔ Reservation does not conflict with itself [90m(0.040542ms)[39m[39m
+[32m✔ Confirm reservation without required acceptance [90m(0.070209ms)[39m[39m
+[32m✔ Prevent confirmation without required acceptance [90m(0.124541ms)[39m[39m
+[32m✔ Confirm reservation with matching acceptance [90m(0.102292ms)[39m[39m
+[32m✔ Reject acceptance for another specialist [90m(0.055459ms)[39m[39m
+[32m✔ Reject acceptance for another reservation [90m(0.042417ms)[39m[39m
+[32m✔ Reject negative client decision [90m(0.05375ms)[39m[39m
+[32m✔ Amend reservation and increment revision [90m(0.06625ms)[39m[39m
+[32m✔ Amendment invalidates previous acceptance [90m(0.045625ms)[39m[39m
+[32m✔ Date amendment invalidates previous acceptance [90m(0.043209ms)[39m[39m
+[32m✔ Unchanged amendment preserves revision [90m(0.034375ms)[39m[39m
+[32m✔ Prevent amendment of confirmed reservation [90m(0.06625ms)[39m[39m
+[32m✔ Reject pending reservation [90m(0.038791ms)[39m[39m
+[32m✔ Cancel confirmed reservation [90m(0.040791ms)[39m[39m
+[32m✔ Prevent confirmation of cancelled reservation [90m(0.079958ms)[39m[39m
+[32m✔ Identify accepted client decision [90m(0.055917ms)[39m[39m
+[32m✔ Identify rejected client decision [90m(0.046833ms)[39m[39m
+[32m✔ Reject invalid acceptance revision [90m(0.049833ms)[39m[39m
+[32m✔ Match acceptance to reservation identity [90m(0.042375ms)[39m[39m
+[32m✔ Person can be associated with a user account [90m(2.112875ms)[39m[39m
+[32m✔ Project membership links person and project [90m(0.128542ms)[39m[39m
+[32m✔ Knowledge resource is associated with its owner [90m(0.132542ms)[39m[39m
+[32m✔ Document version belongs to knowledge resource [90m(0.355125ms)[39m[39m
+[32m✔ Review decision references the correct document version [90m(0.129458ms)[39m[39m
+[32m✔ ProjectResource links project and knowledge resource [90m(0.094209ms)[39m[39m
+[32m✔ Project decision belongs to the correct project [90m(0.08725ms)[39m[39m
+[32m✔ Specialist profile references a person [90m(0.090833ms)[39m[39m
+[32m✔ Certification belongs to a specialist profile [90m(0.177042ms)[39m[39m
+[32m✔ Reservation links specialist and project [90m(0.171375ms)[39m[39m
+[32m✔ Client acceptance references reservation and specialist [90m(0.138375ms)[39m[39m
+[32m✔ Inspection belongs to a project [90m(0.0955ms)[39m[39m
+[32m✔ Inspection revision references its inspection [90m(0.132541ms)[39m[39m
+[32m✔ Report metric belongs to management report [90m(0.126375ms)[39m[39m
+[34mℹ tests 447[39m
+[34mℹ suites 0[39m
+[34mℹ pass 447[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 692.186875[39m
