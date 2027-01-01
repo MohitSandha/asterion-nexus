@@ -1,0 +1,28 @@
+:root {
+    --primary-color: #172b45;
+    --background-color: #f4f6f9;
+    --text-color: #212529;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+#root {
+    min-height: 100vh;
+}
+
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.btn-primary {
+    --bs-btn-bg: #172b45;
+    --bs-btn-border-color: #172b45;
+    --bs-btn-hover-bg: #243f60;
+    --bs-btn-hover-border-color: #243f60;
+}
